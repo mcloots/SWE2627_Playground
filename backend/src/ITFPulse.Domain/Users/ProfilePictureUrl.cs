@@ -4,7 +4,13 @@ using System.Text;
 
 namespace ITFPulse.Domain.Users
 {
-    internal class ProfilePictureUrl
+    public class ProfilePictureUrl
     {
+        public string Value { get; }
+
+        public ProfilePictureUrl(string value)
+        {
+            Value = value ?? string.Empty;
+        }
     }
 }

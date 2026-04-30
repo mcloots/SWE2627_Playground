@@ -6,9 +6,10 @@ using System.Text;
 
 namespace ITFPulse.Domain.Users
 {
-    internal class User
+    public class User
     {
         public Guid Id { get; private set; }
+        public ExternalUserId ExternalUserId { get; private set; }
         public UserName UserName { get; private set; }
         public Email Email { get; private set; }
         public Profile? Profile { get; private set; }
@@ -19,9 +20,10 @@ namespace ITFPulse.Domain.Users
         private readonly List<Notification> _notifications = [];
         public IReadOnlyCollection<Notification> Notifications => _notifications.AsReadOnly();
 
-        public User(Guid id, UserName userName, Email email)
+        public User(Guid id, ExternalUserId externalUserId,  UserName userName, Email email)
         {
             Id = id;
+            ExternalUserId = externalUserId;
             UserName = userName;
             Email = email;
         }
@@ -29,6 +31,11 @@ namespace ITFPulse.Domain.Users
         public void AddPost(Post post)
         {
             _posts.Add(post);
+        }
+
+        public void SetProfile(Profile profile)
+        {
+            Profile = profile;
         }
     }
 }

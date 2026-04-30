@@ -4,7 +4,13 @@ using System.Text;
 
 namespace ITFPulse.Domain.Users
 {
-    internal class Bio
+    public class Bio
     {
+        public string Value { get; }
+
+        public Bio(string value)
+        {
+            Value = value ?? string.Empty;
+        }
     }
 }

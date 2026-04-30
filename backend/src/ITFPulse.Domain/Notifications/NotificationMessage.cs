@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ITFPulse.Domain.Notifications
 {
-    internal class NotificationMessage
+    public class NotificationMessage
     {
         public string Value { get; }
 

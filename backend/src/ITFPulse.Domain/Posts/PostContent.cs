@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ITFPulse.Domain.Posts
 {
-    internal class PostContent
+    public class PostContent
     {
         public string Value { get; }
 

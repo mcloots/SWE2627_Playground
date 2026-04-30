@@ -4,7 +4,19 @@ using System.Text;
 
 namespace ITFPulse.Domain.Users
 {
-    internal class UserName
+    public class UserName
     {
+        public string Value { get; }
+
+        public UserName(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("UserName cannot be empty.");
+
+            if (value.Length < 3)
+                throw new ArgumentException("UserName must be at least 3 characters.");
+
+            Value = value;
+        }
     }
 }

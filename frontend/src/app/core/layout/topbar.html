@@ -9,14 +9,22 @@
         routerLink="/"
         routerLinkActive="text-white"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="text-slate-300 transition hover:text-white">
+        class="text-slate-300 transition hover:text-white"
+      >
         Home
       </a>
-
+      <a
+        routerLink="/users/create-from-identity"
+        routerLinkActive="text-white"
+        class="text-slate-300 transition hover:text-white"
+      >
+        Create User
+      </a>
       <a
         routerLink="/health"
         routerLinkActive="text-white"
-        class="text-slate-300 transition hover:text-white">
+        class="text-slate-300 transition hover:text-white"
+      >
         Health
       </a>
     </nav>

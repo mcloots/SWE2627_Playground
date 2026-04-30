@@ -1,0 +1,76 @@
+<app-page-title
+  title="Create User From Identity"
+  subtitle="Our first complete vertical slice: Angular → API → Application → Domain → Infrastructure."
+>
+</app-page-title>
+
+<app-card>
+  <form class="space-y-4" (ngSubmit)="createUser()">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700"> External User Id </label>
+      <input
+        class="w-full rounded-lg border border-slate-300 px-3 py-2"
+        name="externalUserId"
+        [ngModel]="externalUserId()"
+        (ngModelChange)="externalUserId.set($event)"
+      />
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700"> Email </label>
+      <input
+        class="w-full rounded-lg border border-slate-300 px-3 py-2"
+        name="email"
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)"
+      />
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700"> UserName </label>
+      <input
+        class="w-full rounded-lg border border-slate-300 px-3 py-2"
+        name="userName"
+        [ngModel]="userName()"
+        (ngModelChange)="userName.set($event)"
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+      [disabled]="isSaving()"
+    >
+      @if (isSaving()) {
+        Creating...
+      } @else {
+        Create User
+      }
+    </button>
+  </form>
+</app-card>
+
+@if (state() === 'saved' && user(); as createdUser) {
+  <div class="mt-6">
+    <app-card>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">Local User</h2>
+
+      <div class="space-y-2 text-sm text-slate-700">
+        <p><strong>Id:</strong> {{ createdUser.id }}</p>
+        <p><strong>ExternalUserId:</strong> {{ createdUser.externalUserId }}</p>
+        <p><strong>UserName:</strong> {{ createdUser.userName }}</p>
+        <p><strong>Email:</strong> {{ createdUser.email }}</p>
+      </div>
+    </app-card>
+  </div>
+}
+
+@if (state() === 'error') {
+  <div class="mt-6">
+    <app-card>
+      <p class="text-sm font-medium text-red-600">
+        {{ error() }}
+      </p>
+    </app-card>
+  </div>
+}

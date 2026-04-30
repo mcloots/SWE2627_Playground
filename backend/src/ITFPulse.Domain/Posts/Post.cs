@@ -6,7 +6,7 @@ using System.Text;
 
 namespace ITFPulse.Domain.Posts
 {
-    internal class Post
+    public class Post
     {
         public Guid Id { get; private set; }
         public PostContent PostContent { get; private set; }

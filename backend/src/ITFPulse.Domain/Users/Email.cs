@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ITFPulse.Domain.Users
 {
-    internal class Email
+    public class Email
     {
         public string Value { get; }
 
@@ -15,6 +15,9 @@ namespace ITFPulse.Domain.Users
 
             if (!value.Contains('@'))
                 throw new ArgumentException("Email must contain '@'.");
+
+            if (value.StartsWith('@') || value.EndsWith('@'))
+                throw new ArgumentException("Email is not in a valid format.");
 
             Value = value;
         }
