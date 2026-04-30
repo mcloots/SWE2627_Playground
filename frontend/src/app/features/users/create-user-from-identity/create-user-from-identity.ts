@@ -2,9 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { User } from '../../../core/models/user.model';
 import { UsersApiService } from '../../../core/services/users-api.service';
-import { CreateUserFromIdentityRequest } from './create-user-from-identity-request.model';
-import { PageTitle } from '../../../shared/ui/page-title';
 import { Card } from '../../../shared/ui/card';
+import { PageTitle } from '../../../shared/ui/page-title';
+import { CreateUserFromIdentityRequest } from '../../../core/models/create-user-from-identity-request.model';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 

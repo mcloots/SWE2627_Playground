@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 
 import { appEnv } from '../config/app-env';
 import { User } from '../models/user.model';
-import { CreateUserFromIdentityRequest } from '../../features/users/create-user-from-identity/create-user-from-identity-request.model';
+import { CreateUserFromIdentityRequest } from '../models/create-user-from-identity-request.model';
 
 @Injectable({
   providedIn: 'root'
