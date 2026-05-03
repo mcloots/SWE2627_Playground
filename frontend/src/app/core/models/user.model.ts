@@ -3,4 +3,5 @@ export interface User {
   externalUserId: string;
   userName: string;
   email: string;
+  displayName: string;
 }

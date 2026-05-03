@@ -13,6 +13,26 @@ namespace ITFPulse.Infrastructure.Persistence.Repositories
             _dbContext = dbContext;
         }
 
+        public IReadOnlyCollection<User> GetAll(int maxCount)
+        {
+            return _dbContext.Users
+                .OrderBy(user => user.UserName)
+                .Take(maxCount)
+                .ToList();
+        }
+
+        public User? GetById(Guid id)
+        {
+            return _dbContext.Users.SingleOrDefault(user => user.Id == id);
+        }
+
+        public IReadOnlyCollection<User> GetByIds(IReadOnlyCollection<Guid> ids)
+        {
+            return _dbContext.Users
+                .Where(user => ids.Contains(user.Id))
+                .ToList();
+        }
+
         public User? GetByExternalUserId(ExternalUserId externalUserId)
         {
             return _dbContext.Users.SingleOrDefault(

@@ -1,5 +1,7 @@
 using DotNetEnv;
 using ITFPulse.Application.Abstractions.Persistence;
+using ITFPulse.Application.Follows;
+using ITFPulse.Application.Posts;
 using ITFPulse.Application.Users;
 using ITFPulse.Infrastructure.Persistence;
 using ITFPulse.Infrastructure.Persistence.Repositories;
@@ -19,8 +21,21 @@ builder.Services.AddDbContext<ITFPulseDbContext>(options =>
         connectionString,
         npgsql => npgsql.MigrationsAssembly(typeof(ITFPulseDbContext).Assembly.FullName)));
 builder.Services.AddScoped<IUserRepository, EfUserRepository>();
+builder.Services.AddScoped<IPostRepository, EfPostRepository>();
+builder.Services.AddScoped<IFollowRepository, EfFollowRepository>();
 builder.Services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 builder.Services.AddScoped<CreateUserFromIdentity>();
+builder.Services.AddScoped<GetUsers>();
+builder.Services.AddScoped<GetUsersByIds>();
+builder.Services.AddScoped<CreatePost>();
+builder.Services.AddScoped<GetPosts>();
+builder.Services.AddScoped<GetFeed>();
+builder.Services.AddScoped<FollowUser>();
+builder.Services.AddScoped<GetFollowing>();
+builder.Services.AddScoped<UnfollowUser>();
+builder.Services.AddScoped<AddCommentToPost>();
+builder.Services.AddScoped<TogglePostLike>();
+builder.Services.AddScoped<ToggleCommentLike>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -44,6 +59,12 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ITFPulseDbContext>();
+    ITFPulseSeedData.Seed(dbContext);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

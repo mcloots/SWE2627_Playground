@@ -8,6 +8,7 @@ namespace ITFPulse.Contracts.Users
     Guid Id,
     string ExternalUserId,
     string UserName,
-    string Email
+    string Email,
+    string DisplayName
 );
 }

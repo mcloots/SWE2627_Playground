@@ -38,6 +38,25 @@ public class CreateUserFromIdentityTests
         public int AddCallCount { get; private set; }
         public IReadOnlyCollection<User> Users => _users.AsReadOnly();
 
+        public IReadOnlyCollection<User> GetAll(int maxCount)
+        {
+            return _users
+                .Take(maxCount)
+                .ToList();
+        }
+
+        public User? GetById(Guid id)
+        {
+            return _users.FirstOrDefault(user => user.Id == id);
+        }
+
+        public IReadOnlyCollection<User> GetByIds(IReadOnlyCollection<Guid> ids)
+        {
+            return _users
+                .Where(user => ids.Contains(user.Id))
+                .ToList();
+        }
+
         public User? GetByExternalUserId(ExternalUserId externalUserId)
         {
             return _users.FirstOrDefault(

@@ -9,3 +9,15 @@ html, body {
 body {
   margin: 0;
 }
+
+button:not(:disabled),
+[role='button'],
+select,
+summary,
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
