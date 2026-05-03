@@ -2,16 +2,24 @@ using DotNetEnv;
 using ITFPulse.Application.Abstractions.Persistence;
 using ITFPulse.Application.Users;
 using ITFPulse.Infrastructure.Persistence;
+using ITFPulse.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 Env.Load();
-
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddEnvironmentVariables("ITFPULSE_");
+var connectionString = Environment.GetEnvironmentVariable("ITFPULSE_CONNECTION_STRING")
+    ?? throw new InvalidOperationException("ITFPULSE_CONNECTION_STRING is not configured.");
 
 // Add services to the container.
-builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
+builder.Services.AddDbContext<ITFPulseDbContext>(options =>
+    options.UseNpgsql(
+        connectionString,
+        npgsql => npgsql.MigrationsAssembly(typeof(ITFPulseDbContext).Assembly.FullName)));
+builder.Services.AddScoped<IUserRepository, EfUserRepository>();
+builder.Services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 builder.Services.AddScoped<CreateUserFromIdentity>();
 
 builder.Services.AddControllers();

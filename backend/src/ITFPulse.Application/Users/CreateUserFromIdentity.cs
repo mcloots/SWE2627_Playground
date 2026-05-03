@@ -15,10 +15,12 @@ namespace ITFPulse.Application.Users
     public class CreateUserFromIdentity
     {
         private readonly IUserRepository _userRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public CreateUserFromIdentity(IUserRepository userRepository)
+        public CreateUserFromIdentity(IUserRepository userRepository, IUnitOfWork unitOfWork)
         {
             _userRepository = userRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public User Execute(CreateUserFromIdentityRequest request)
@@ -34,12 +36,14 @@ namespace ITFPulse.Application.Users
 
             var email = new Email(request.Email);
             var userName = new UserName(request.UserName);
+            var displayName = new DisplayName(request.UserName);
 
             var user = new User(
                 Guid.NewGuid(),
                 externalUserId,
                 userName,
-                email
+                email,
+                displayName
             );
 
             var defaultProfile = new Profile(
@@ -51,6 +55,7 @@ namespace ITFPulse.Application.Users
             user.SetProfile(defaultProfile);
 
             _userRepository.Add(user);
+            _unitOfWork.SaveChanges();
 
             return user;
         }

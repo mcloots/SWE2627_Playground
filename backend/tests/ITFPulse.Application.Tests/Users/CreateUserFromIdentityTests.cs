@@ -10,7 +10,8 @@ public class CreateUserFromIdentityTests
     public void Execute_WhenCalledMultipleTimesWithSameIdentity_ReturnsSameUserAndCreatesOnlyOnce()
     {
         var repository = new CountingUserRepository();
-        var useCase = new CreateUserFromIdentity(repository);
+        var unitOfWork = new CountingUnitOfWork();
+        var useCase = new CreateUserFromIdentity(repository, unitOfWork);
         var request = new CreateUserFromIdentityRequest(
             ExternalUserId: "auth0|same-user",
             Email: "same.user@example.com",
@@ -26,6 +27,7 @@ public class CreateUserFromIdentityTests
         Assert.Equal(firstUser.Id, secondUser.Id);
         Assert.Equal(firstUser.Id, thirdUser.Id);
         Assert.Equal(1, repository.AddCallCount);
+        Assert.Equal(1, unitOfWork.SaveChangesCallCount);
         Assert.Single(repository.Users);
     }
 
@@ -47,6 +49,16 @@ public class CreateUserFromIdentityTests
         {
             AddCallCount++;
             _users.Add(user);
+        }
+    }
+
+    private sealed class CountingUnitOfWork : IUnitOfWork
+    {
+        public int SaveChangesCallCount { get; private set; }
+
+        public void SaveChanges()
+        {
+            SaveChangesCallCount++;
         }
     }
 }

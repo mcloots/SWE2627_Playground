@@ -12,6 +12,7 @@ namespace ITFPulse.Domain.Users
         public ExternalUserId ExternalUserId { get; private set; }
         public UserName UserName { get; private set; }
         public Email Email { get; private set; }
+        public DisplayName DisplayName { get; private set; }
         public Profile? Profile { get; private set; }
 
         private readonly List<Post> _posts = [];
@@ -20,12 +21,18 @@ namespace ITFPulse.Domain.Users
         private readonly List<Notification> _notifications = [];
         public IReadOnlyCollection<Notification> Notifications => _notifications.AsReadOnly();
 
-        public User(Guid id, ExternalUserId externalUserId,  UserName userName, Email email)
+        public User(Guid id, ExternalUserId externalUserId, UserName userName, Email email)
+            : this(id, externalUserId, userName, email, new DisplayName(userName.Value))
+        {
+        }
+
+        public User(Guid id, ExternalUserId externalUserId, UserName userName, Email email, DisplayName displayName)
         {
             Id = id;
             ExternalUserId = externalUserId;
             UserName = userName;
             Email = email;
+            DisplayName = displayName;
         }
 
         public void AddPost(Post post)
