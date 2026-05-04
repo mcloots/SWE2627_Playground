@@ -21,7 +21,7 @@ namespace ITFPulse.Application.Posts
         public bool Execute(TogglePostLikeRequest request)
         {
             _ = _userRepository.GetById(request.UserId) ?? throw new InvalidOperationException("User does not exist.");
-            _ = _postRepository.GetById(request.PostId) ?? throw new InvalidOperationException("Post does not exist.");
+            var post = _postRepository.GetById(request.PostId) ?? throw new InvalidOperationException("Post does not exist.");
 
             var existingLike = _postRepository.GetPostLike(request.PostId, request.UserId);
             if (existingLike is not null)
@@ -31,7 +31,7 @@ namespace ITFPulse.Application.Posts
                 return false;
             }
 
-            _postRepository.Add(new PostLike(Guid.NewGuid(), request.PostId, request.UserId, DateTimeOffset.UtcNow));
+            _postRepository.Add(PostLike.Create(Guid.NewGuid(), post, request.UserId, DateTimeOffset.UtcNow));
             _unitOfWork.SaveChanges();
             return true;
         }

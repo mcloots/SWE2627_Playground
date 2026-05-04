@@ -33,8 +33,8 @@ namespace ITFPulse.Infrastructure.Migrations
 
                     b.Property<string>("CommentContent")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
                         .HasColumnName("Content");
 
                     b.Property<DateTimeOffset>("CreatedAt")

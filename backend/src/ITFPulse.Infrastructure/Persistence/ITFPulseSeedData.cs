@@ -73,13 +73,13 @@ namespace ITFPulse.Infrastructure.Persistence
             dbContext.Comments.AddRange(commentOne, commentTwo);
 
             dbContext.PostLikes.AddRange(
-                new PostLike(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd1"), samPost.Id, alex.Id, DateTimeOffset.UtcNow.AddHours(-7)),
-                new PostLike(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd2"), ninaPost.Id, alex.Id, DateTimeOffset.UtcNow.AddHours(-6)),
-                new PostLike(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd3"), alexPost.Id, nina.Id, DateTimeOffset.UtcNow.AddHours(-4)));
+                PostLike.Create(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd1"), samPost, alex.Id, DateTimeOffset.UtcNow.AddHours(-7)),
+                PostLike.Create(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd2"), ninaPost, alex.Id, DateTimeOffset.UtcNow.AddHours(-6)),
+                PostLike.Create(Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd3"), alexPost, nina.Id, DateTimeOffset.UtcNow.AddHours(-4)));
 
             dbContext.CommentLikes.AddRange(
-                new CommentLike(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee1"), commentOne.Id, sam.Id, DateTimeOffset.UtcNow.AddHours(-6)),
-                new CommentLike(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"), commentTwo.Id, nina.Id, DateTimeOffset.UtcNow.AddHours(-3)));
+                CommentLike.Create(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee1"), commentOne, sam.Id, DateTimeOffset.UtcNow.AddHours(-6)),
+                CommentLike.Create(Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"), commentTwo, nina.Id, DateTimeOffset.UtcNow.AddHours(-3)));
 
             dbContext.SaveChanges();
         }

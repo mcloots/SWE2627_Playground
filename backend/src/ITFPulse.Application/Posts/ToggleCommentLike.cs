@@ -21,6 +21,8 @@ namespace ITFPulse.Application.Posts
         public bool Execute(ToggleCommentLikeRequest request)
         {
             _ = _userRepository.GetById(request.UserId) ?? throw new InvalidOperationException("User does not exist.");
+            var comment = _postRepository.GetCommentById(request.CommentId)
+                ?? throw new InvalidOperationException("Comment does not exist.");
 
             var existingLike = _postRepository.GetCommentLike(request.CommentId, request.UserId);
             if (existingLike is not null)
@@ -30,7 +32,7 @@ namespace ITFPulse.Application.Posts
                 return false;
             }
 
-            _postRepository.Add(new CommentLike(Guid.NewGuid(), request.CommentId, request.UserId, DateTimeOffset.UtcNow));
+            _postRepository.Add(CommentLike.Create(Guid.NewGuid(), comment, request.UserId, DateTimeOffset.UtcNow));
             _unitOfWork.SaveChanges();
             return true;
         }

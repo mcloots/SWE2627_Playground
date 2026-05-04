@@ -18,7 +18,7 @@ namespace ITFPulse.Infrastructure.Persistence.Configurations
             builder.Property(comment => comment.CommentContent)
                 .HasConversion(content => content.Value, value => new CommentContent(value))
                 .HasColumnName("Content")
-                .HasMaxLength(500)
+                .HasMaxLength(CommentContent.MaxLength)
                 .IsRequired();
 
             builder.HasIndex(comment => comment.PostId);

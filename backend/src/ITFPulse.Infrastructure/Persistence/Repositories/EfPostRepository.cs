@@ -45,6 +45,11 @@ namespace ITFPulse.Infrastructure.Persistence.Repositories
                 .ToList();
         }
 
+        public Comment? GetCommentById(Guid id)
+        {
+            return _dbContext.Comments.SingleOrDefault(comment => comment.Id == id);
+        }
+
         public IReadOnlyCollection<PostLike> GetPostLikesForPosts(IReadOnlyCollection<Guid> postIds)
         {
             return _dbContext.PostLikes

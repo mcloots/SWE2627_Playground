@@ -6,14 +6,24 @@ namespace ITFPulse.Domain.Posts
 {
     public class PostContent
     {
+        public const int MaxLength = 500;
+
         public string Value { get; }
 
         public PostContent(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            var normalizedValue = value?.Trim() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(normalizedValue))
                 throw new ArgumentException("The content of a post cannot be empty.");
 
-            Value = value;
+            if (normalizedValue.Length > MaxLength)
+                throw new ArgumentException($"The content of a post cannot be longer than {MaxLength} characters.");
+
+            if (!SocialTextPolicy.IsAllowed(normalizedValue))
+                throw new ArgumentException("The content of a post contains characters that are not allowed.");
+
+            Value = normalizedValue;
         }
     }
 }

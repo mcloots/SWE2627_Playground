@@ -88,7 +88,7 @@ namespace ITFPulse.Api.Controllers
             return Ok(new { liked });
         }
 
-        public IReadOnlyCollection<PostResponse> MapPosts(IReadOnlyCollection<ITFPulse.Domain.Posts.Post> posts, Guid? currentUserId)
+        private IReadOnlyCollection<PostResponse> MapPosts(IReadOnlyCollection<ITFPulse.Domain.Posts.Post> posts, Guid? currentUserId)
         {
             if (posts.Count == 0)
                 return [];

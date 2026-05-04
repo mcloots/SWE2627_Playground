@@ -20,7 +20,7 @@ namespace ITFPulse.Infrastructure.Persistence.Configurations
                     postContent => postContent.Value,
                     value => new PostContent(value))
                 .HasColumnName("Content")
-                .HasMaxLength(500)
+                .HasMaxLength(PostContent.MaxLength)
                 .IsRequired();
 
             builder.Property(post => post.CreatedAt)

@@ -17,6 +17,10 @@ type SaveState = 'idle' | 'saving';
   templateUrl: './home-page.html',
 })
 export class HomePage {
+  readonly maxPostLength = 500;
+  readonly maxCommentLength = 300;
+  readonly allowedTextHint = 'Letters, numbers, spaces and safe punctuation only.';
+
   private readonly usersApi = inject(UsersApiService);
   private readonly postsApi = inject(PostsApiService);
   private readonly followsApi = inject(FollowsApiService);
@@ -45,7 +49,8 @@ export class HomePage {
   readonly canPost = computed(() =>
     this.saveState() === 'idle' &&
     this.selectedUserId() !== null &&
-    this.postContent().trim().length > 0
+    this.isSafeText(this.postContent()) &&
+    this.postContent().trim().length <= this.maxPostLength
   );
 
   readonly isLoading = computed(() => this.loadState() === 'loading');
@@ -121,7 +126,7 @@ export class HomePage {
   togglePostLike(post: Post): void {
     const userId = this.selectedUserId();
 
-    if (!userId) {
+    if (!userId || this.isOwnPost(post)) {
       return;
     }
 
@@ -146,7 +151,7 @@ export class HomePage {
     const authorId = this.selectedUserId();
     const content = (this.commentDrafts()[postId] ?? '').trim();
 
-    if (!authorId || !content) {
+    if (!authorId || !this.canComment(postId)) {
       return;
     }
 
@@ -168,7 +173,11 @@ export class HomePage {
   toggleCommentLike(postId: string, commentId: string): void {
     const userId = this.selectedUserId();
 
-    if (!userId) {
+    const comment = this.feed()
+      .find((post) => post.id === postId)
+      ?.comments.find((item) => item.id === commentId);
+
+    if (!userId || !comment || this.isOwnComment(comment)) {
       return;
     }
 
@@ -198,6 +207,26 @@ export class HomePage {
 
   trackById(_: number, item: { id: string }): string {
     return item.id;
+  }
+
+  isOwnPost(post: Post): boolean {
+    return post.authorId === this.selectedUserId();
+  }
+
+  isOwnComment(comment: { authorId: string }): boolean {
+    return comment.authorId === this.selectedUserId();
+  }
+
+  canComment(postId: string): boolean {
+    const content = this.commentDrafts()[postId] ?? '';
+
+    return this.isSafeText(content) && content.trim().length <= this.maxCommentLength;
+  }
+
+  private isSafeText(value: string): boolean {
+    const content = value.trim();
+
+    return content.length > 0 && /^[\p{L}\p{N}\s.,!?;:'"()@+\-_/]+$/u.test(content);
   }
 
   private loadUsers(): void {

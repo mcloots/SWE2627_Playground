@@ -8,6 +8,7 @@ namespace ITFPulse.Application.Abstractions.Persistence
         Post? GetById(Guid id);
         IReadOnlyCollection<Post> GetFeedForUser(Guid userId);
         IReadOnlyCollection<Comment> GetCommentsForPosts(IReadOnlyCollection<Guid> postIds);
+        Comment? GetCommentById(Guid id);
         IReadOnlyCollection<PostLike> GetPostLikesForPosts(IReadOnlyCollection<Guid> postIds);
         IReadOnlyCollection<CommentLike> GetCommentLikesForComments(IReadOnlyCollection<Guid> commentIds);
         PostLike? GetPostLike(Guid postId, Guid userId);
