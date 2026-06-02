@@ -13,7 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ITFPulse.Application\ITFPulse.Application.csproj" />
     <ProjectReference Include="..\ITFPulse.Contracts\ITFPulse.Contracts.csproj" />
+    <ProjectReference Include="..\ITFPulse.Infrastructure\ITFPulse.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

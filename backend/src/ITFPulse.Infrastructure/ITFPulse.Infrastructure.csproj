@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ITFPulse.Application\ITFPulse.Application.csproj" />
+    <ProjectReference Include="..\ITFPulse.Domain\ITFPulse.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

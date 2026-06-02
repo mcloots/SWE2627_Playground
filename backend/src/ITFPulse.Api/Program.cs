@@ -1,4 +1,7 @@
 using DotNetEnv;
+using ITFPulse.Application.Publishing.Posts;
+using ITFPulse.Application.Publishing.Posts.PublishPost;
+using ITFPulse.Infrastructure.Publishing.Posts;
 
 Env.Load();
 
@@ -9,6 +12,8 @@ builder.Configuration.AddEnvironmentVariables("ITFPULSE_");
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddSingleton<IPostRepository, InMemoryPostRepository>();
+builder.Services.AddScoped<PublishPostUseCase>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 // Swagger support
