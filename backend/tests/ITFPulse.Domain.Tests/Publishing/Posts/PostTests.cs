@@ -20,6 +20,12 @@ public sealed class PostTests
     }
 
     [Fact]
+    public void Comment_text_cannot_be_empty()
+    {
+        Assert.Throws<ArgumentException>(() => new CommentText(" "));
+    }
+
+    [Fact]
     public void Publishing_post_marks_post_published_and_raises_post_published()
     {
         var post = CreatePost();
@@ -52,6 +58,18 @@ public sealed class PostTests
 
         Assert.Equal(authorId, post.AuthorId);
         Assert.Equal(content, post.Content);
+    }
+
+    [Fact]
+    public void Person_can_like_post_only_once()
+    {
+        var post = CreatePost();
+        var authorId = AuthorId.New();
+
+        post.LikeBy(authorId);
+
+        Assert.Throws<InvalidOperationException>(() => post.LikeBy(authorId));
+        Assert.Single(post.Likes);
     }
 
     private static Post CreatePost()

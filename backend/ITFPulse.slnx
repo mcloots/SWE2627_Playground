@@ -7,4 +7,5 @@
   <Project Path="tests/ITFPulse.Application.Tests/ITFPulse.Application.Tests.csproj" Id="856373d7-9b57-4fb2-9b29-bab2915fc01b" />
   <Project Path="tests/ITFPulse.Architecture.Tests/ITFPulse.Architecture.Tests.csproj" Id="d6778b7d-5332-4c95-ad07-398438c999db" />
   <Project Path="tests/ITFPulse.Domain.Tests/ITFPulse.Domain.Tests.csproj" Id="f0aa55b9-3f07-4428-8c12-fdae79a02bb2" />
+  <Project Path="tests/ITFPulse.Infrastructure.Tests/ITFPulse.Infrastructure.Tests.csproj" Id="a96ec609-8f84-4f4d-b3d1-64059945d2a5" />
 </Solution>
